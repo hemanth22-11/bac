@@ -48,15 +48,16 @@ def update_category(
 ):
     role=db.query(User).filter(User.role=="Admin").first()
     if  current_user.role!="Admin":
-        category=db.query(Category).filter(Category.id==category_id).first()
-        if not category:
-            raise HTTPException(status_code=404, detail="category not found")
-        category.name= data.name
+        raise HTTPException(status_code=400,detail="access denined")
+    category=db.query(Category).filter(Category.id==category_id).first()
+    if not category:
+        raise HTTPException(status_code=404, detail="category not found")
+    category.name= data.name
         
-        category.description=data.description
-        db.commit()
-        db.refresh(category)
-        return {"updated successfully":f"successfully updated"}
+    category.description=data.description
+    db.commit()
+    db.refresh(category)
+    return category
 @router.delete("/category/{id}")
 def delete_category(
     category_id=int,
